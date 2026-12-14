@@ -1,15 +1,34 @@
-void main() {
-    // Instance of this class
-    CarController cc = new CarController();
 
-    // TODO uncomment, and adapt if necessary
-    cc.cars.add(new Volvo240());
+import javax.swing.SwingUtilities;
 
-    Saab95 saab = new Saab95();
-    saab.setX(200);
-    cc.cars.add(saab);
+public class CarApplication {
 
-    // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
-    cc.startTimer();
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+
+            // Create the model
+            CarModel model = new CarModel();
+
+            // Add cars to the model
+            model.addCar(new Volvo240());
+
+            Saab95 saab = new Saab95();
+            saab.setX(200);
+
+            model.addCar(saab);
+
+            // Create the controller
+            CarController controller = new CarController(model);
+
+            // Create the view
+            CarView view = new CarView("CarSim 1.0", controller);
+
+            // Connect the view to the controller
+            controller.setView(view);
+
+            // Start the simulation
+            controller.startTimer();
+        });
+    }
 }

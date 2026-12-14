@@ -1,144 +1,80 @@
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
- */
+import javax.swing.Timer;
 
 public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
+
+    // Updates the simulation 20 times per second
     private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
 
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+    private final Timer timer;
 
+    private final CarModel model;
+    private CarView view;
+
+    public CarController(CarModel model) {
+        this.model = model;
+
+        timer = new Timer(delay, e -> updateSimulation());
+    }
+
+    // Connect the view to the controller
+    public void setView(CarView view) {
+        this.view = view;
+    }
+
+    // Start the simulation timer
     public void startTimer() {
-        this.timer.start();
+        timer.start();
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-
-            for (Car car : cars) {
-                car.move();
-                int x = (int) Math.round(car.getX());
-                int y = (int) Math.round(car.getY());
-
-                int maxX = frame.drawPanel.getWidth() - frame.drawPanel.volvoImage.getWidth();
-                int maxY = frame.drawPanel.getHeight() - frame.drawPanel.volvoImage.getHeight();
-
-                if (car instanceof Saab95) {
-                    maxX = frame.drawPanel.getWidth() - frame.drawPanel.SaabImage.getWidth();
-                    maxY = frame.drawPanel.getHeight() - frame.drawPanel.SaabImage.getHeight();
-                }
-
-                if (x < 0) {
-                    car.setX(0);
-                    x = 0;
-                    car.stopEngine();
-                    car.turnLeft();
-                    car.turnLeft();
-                    car.startEngine();
-                } else if (x > maxX) {
-                    car.setX(maxX);
-                    x = maxX;
-                    car.stopEngine();
-                    car.turnLeft();
-                    car.turnLeft();
-                    car.startEngine();
-                } else if (y < 0) {
-                    car.setY(0);
-                    y = 0;
-                    car.stopEngine();
-                    car.turnLeft();
-                    car.turnLeft();
-                    car.startEngine();
-                } else if (y > maxY) {
-                    car.setY(maxY);
-                    y = maxY;
-                    car.stopEngine();
-                    car.turnLeft();
-                    car.turnLeft();
-                    car.startEngine();
-                }
-
-                if (car instanceof Volvo240) {
-                    frame.drawPanel.moveit(x, y);
-                } else if (car instanceof Saab95) {
-                    frame.drawPanel.moveSaab(x, y);
-                }
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-
-        }
+    // Stop the simulation timer
+    public void stopTimer() {
+        timer.stop();
     }
 
-    void gas(int amount) {
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
+    // Update the model and refresh the view
+    private void updateSimulation() {
+
+        if (view == null) {
+            return;
         }
 
+        model.update(view.getMaxX(), view.getMaxY());
+
+        view.updateView(model.getCars());
     }
 
-    void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
+    // Forward user actions to the model
 
+    public void gas(int amount) {
+        model.gas(amount);
     }
 
-    void startEngine() {
-        for (Car car : cars) {
-            car.startEngine();
-        }
+    public void brake(int amount) {
+        model.brake(amount);
     }
 
-    void stopEngine() {
-        for (Car car : cars) {
-            car.stopEngine();
-        }
+    public void startEngine() {
+        model.startEngine();
     }
 
-    void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
+    public void stopEngine() {
+        model.stopEngine();
     }
 
-    void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
+    public void turnLeft() {
+        model.turnLeft();
     }
 
-    void turboOn() {
-        for (Car car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOn();
-            }
-        }
+    public void turnRight() {
+        model.turnRight();
     }
-    void turboOff() {
-        for (Car car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOff();
-            }
-        }
+
+    public void turboOn() {
+        model.turboOn();
+    }
+
+    public void turboOff() {
+        model.turboOff();
     }
 }

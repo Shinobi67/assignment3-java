@@ -1,54 +1,98 @@
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-// This panel represents the animated part of the view with the car images.
-
 public class DrawPanel extends JPanel {
-    // Just a single image, TODO: Generalize
-    BufferedImage volvoImage;
-    BufferedImage SaabImage;
-    // To keep track of a single car's position
-    Point volvoPoint = new Point();
-    Point saabPoint = new Point();
 
-    // TODO: Make this general for all cars
-    void moveit(int x, int y) {
-        volvoPoint.x = x;
-        volvoPoint.y = y;
-    }
-    void moveSaab(int x, int y) {
-        saabPoint.x = x;
-        saabPoint.y = y;
-    }
+    private BufferedImage volvoImage;
+    private BufferedImage saabImage;
 
-    // Initializes the panel and reads the images
+    private List<Car> cars = new ArrayList<>();
+
     public DrawPanel(int x, int y) {
+
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
         this.setBackground(Color.green);
-        // Print an error message in case file is not found with a try/catch block
+
         try {
-            // You can remove the "pics" part if running outside of IntelliJ and
-            // everything is in the same folder.
-            // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            volvoImage = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
-            SaabImage = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg"));
-        } catch (IOException ex)
-        {
-            ex.printStackTrace();
+            volvoImage = ImageIO.read(
+                    DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
+
+            saabImage = ImageIO.read(
+                    DrawPanel.class.getResourceAsStream("pics/Saab95.jpg"));
+
+        } catch (IOException ex) {
+            System.err.println("Failed to load vehicle images: " + ex.getMessage());
         }
     }
 
-    // This method is called each time the panel updates/refreshes/repaints itself
-    // TODO: Change to suit your needs.
+    // Receive the cars that should be displayed
+    public void setCars(List<Car> cars) {
+        this.cars = new ArrayList<>(cars);
+        repaint();
+    }
+
+    // Get the maximum available horizontal position
+    public int getMaxX() {
+
+        int maxImageWidth = 0;
+
+        if (volvoImage != null) {
+            maxImageWidth = Math.max(maxImageWidth, volvoImage.getWidth());
+        }
+
+        if (saabImage != null) {
+            maxImageWidth = Math.max(maxImageWidth, saabImage.getWidth());
+        }
+
+        return Math.max(0, getWidth() - maxImageWidth);
+    }
+
+    // Get the maximum available vertical position
+    public int getMaxY() {
+
+        int maxImageHeight = 0;
+
+        if (volvoImage != null) {
+            maxImageHeight = Math.max(maxImageHeight, volvoImage.getHeight());
+        }
+
+        if (saabImage != null) {
+            maxImageHeight = Math.max(maxImageHeight, saabImage.getHeight());
+        }
+
+        return Math.max(0, getHeight() - maxImageHeight);
+    }
+
+    // Draw all cars
     @Override
     protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null);
-        g.drawImage(SaabImage, saabPoint.x, saabPoint.y, null);
 
+        super.paintComponent(g);
+
+        for (Car car : cars) {
+
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+
+            BufferedImage image = null;
+
+            if (car.getModelName().equals("Volvo240")) {
+                image = volvoImage;
+
+            } else if (car.getModelName().equals("Saab95")) {
+                image = saabImage;
+            }
+
+            if (image != null) {
+                g.drawImage(image, x, y, null);
+            }
+        }
     }
 }
