@@ -2,9 +2,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class CarModel {
+public class CarModel implements Subject {
 
     private final ArrayList<Car> cars = new ArrayList<>();
+
+    private final ArrayList<Observer> observers = new ArrayList<>();
 
     // Add a car to the simulation
     public void addCar(Car car) {
@@ -48,6 +50,7 @@ public class CarModel {
                 turnAround(car);
             }
         }
+        notifyObservers();
     }
 
     // Turn the car around when it reaches a boundary
@@ -119,6 +122,24 @@ public class CarModel {
             if (car instanceof Saab95 saab) {
                 saab.setTurboOff();
             }
+        }
+    }
+
+    @Override
+    public void addObserver(Observer observer)
+    {
+    observers.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+    observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers() {
+        for (Observer observer : observers) {
+            observer.update(getCars());
         }
     }
 }

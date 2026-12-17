@@ -17,9 +17,12 @@ public class CarController {
         timer = new Timer(delay, e -> updateSimulation());
     }
 
+    /// @param view
     // Connect the view to the controller
     public void setView(CarView view) {
+
         this.view = view;
+        model.addObserver(view);
     }
 
     // Start the simulation timer
@@ -41,7 +44,7 @@ public class CarController {
 
         model.update(view.getMaxX(), view.getMaxY());
 
-        view.updateView(model.getCars());
+
     }
 
     // Forward user actions to the model

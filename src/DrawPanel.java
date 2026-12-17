@@ -22,10 +22,10 @@ public class DrawPanel extends JPanel {
 
         try {
             volvoImage = ImageIO.read(
-                    DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
+                    new java.io.File("out/pics/Volvo240.jpg"));
 
             saabImage = ImageIO.read(
-                    DrawPanel.class.getResourceAsStream("pics/Saab95.jpg"));
+                    new java.io.File("out/pics/Saab95.jpg"));
 
         } catch (IOException ex) {
             System.err.println("Failed to load vehicle images: " + ex.getMessage());

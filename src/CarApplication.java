@@ -7,16 +7,18 @@ public class CarApplication {
 
         SwingUtilities.invokeLater(() -> {
 
-            // Create the model
             CarModel model = new CarModel();
 
-            // Add cars to the model
-            model.addCar(new Volvo240());
+            Factory factory = new Factory();
 
-            Saab95 saab = new Saab95();
+            model.addCar(factory.createVolvo());
+
+            Saab95 saab = factory.createSaab();
+
             saab.setX(200);
 
             model.addCar(saab);
+
 
             // Create the controller
             CarController controller = new CarController(model);

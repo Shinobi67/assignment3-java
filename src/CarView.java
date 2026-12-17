@@ -1,10 +1,10 @@
 
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.util.List;
 import javax.swing.*;
 
-public class CarView extends JFrame {
-
+public class CarView extends JFrame implements Observer {
     public static final int X = 800;
     public static final int Y = 800;
 
@@ -134,4 +134,9 @@ private void initComponents(String title) {
     this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     this.setVisible(true);
 }
+
+    @Override
+    public void update(List<Car> cars) {
+        updateView(cars);
+    }
 }
