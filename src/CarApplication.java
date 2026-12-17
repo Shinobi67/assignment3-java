@@ -9,11 +9,11 @@ public class CarApplication {
 
             CarModel model = new CarModel();
 
-            Factory factory = new Factory();
+            CarFactory volvoFactory = new Volvo240Factory();
+            CarFactory saabFactory = new Saab95Factory();
 
-            model.addCar(factory.createVolvo());
-
-            Saab95 saab = factory.createSaab();
+            model.addCar(volvoFactory.createCar());
+            Car saab = saabFactory.createCar();
 
             saab.setX(200);
 

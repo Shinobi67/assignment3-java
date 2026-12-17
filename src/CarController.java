@@ -10,7 +10,6 @@ public class CarController {
 
     private final CarModel model;
     private CarView view;
-
     public CarController(CarModel model) {
         this.model = model;
 
