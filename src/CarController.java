@@ -80,4 +80,22 @@ public class CarController {
     public void turboOff() {
         model.turboOff();
     }
+
+    public void addCar() {
+        if (model.getCars().size() < 10) {
+            Factory factory = new Factory();
+            Car car = factory.createVolvo();
+            int count = model.getCars().size();
+
+            car.setX((count % 5) * 140);
+            car.setY((count / 5) * 100);
+
+            model.addCar(car);
+        }
+    }
+    public void removeCar() {
+        if (!model.getCars().isEmpty()) {
+            model.removeCar(model.getCars().getLast());
+        }
+    }
 }

@@ -29,6 +29,8 @@ public class CarView extends JFrame implements Observer {
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
 
     // Constructor
     public CarView(String framename, CarController cc) {
@@ -80,7 +82,7 @@ private void initComponents(String title) {
     gasPanel.setPreferredSize(new Dimension(120, 200));
 
     // Control buttons
-    controlPanel.setLayout(new GridLayout(2, 3));
+    controlPanel.setLayout(new GridLayout(2, 4));
 
     controlPanel.add(gasButton);
     controlPanel.add(turboOnButton);
@@ -88,6 +90,8 @@ private void initComponents(String title) {
     controlPanel.add(turboOffButton);
     controlPanel.add(leftButton);
     controlPanel.add(rightButton);
+    controlPanel.add(addCarButton);
+    controlPanel.add(removeCarButton);
 
     controlPanel.setBackground(Color.CYAN);
 
@@ -127,6 +131,9 @@ private void initComponents(String title) {
 
     turboOnButton.addActionListener(e -> carC.turboOn());
     turboOffButton.addActionListener(e -> carC.turboOff());
+
+    addCarButton.addActionListener(e -> carC.addCar());
+    removeCarButton.addActionListener(e -> carC.removeCar());
 
     // Window settings
     this.pack();
